@@ -8,11 +8,30 @@ on:
     branches: [ master ]
   workflow_dispatch:
 
-env:
-  VERSION: 1.1.0
-
 jobs:
+  determine-version:
+    name: Determine Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.gitversion.outputs.semVer }}
+      is-prerelease: ${{ steps.gitversion.outputs.preReleaseLabel != '' }}
+    steps:
+      - name: Setup GitVersion
+        uses: gittools/actions/gitversion/setup@v5
+        with:
+          versionSpec: '7.0.x'
+
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Execute GitVersion
+        id: gitversion
+        uses: gittools/actions/gitversion/execute@v5
+
   build:
+    needs: determine-version
     runs-on: windows-latest
 
     steps:
@@ -28,13 +47,13 @@ jobs:
         run: >
           dotnet build BrukerSprRemoteAPI/BrukerSprRemoteAPI.csproj
           --configuration Release
-          -p:Version=$env:VERSION
+          -p:Version=${{ needs.determine-version.outputs.version }}
 
       - name: Build BrukerSprRemoteAPI.Client (.NET Framework 4.8 & .NET 8)
         run: >
           dotnet build BrukerSprRemoteAPI.Client/BrukerSprRemoteAPI.Client.csproj
           --configuration Release
-          -p:Version=$env:VERSION
+          -p:Version=${{ needs.determine-version.outputs.version }}
 
       - name: Upload BrukerSprRemoteAPI Build Artifact
         uses: actions/upload-artifact@v4
@@ -54,7 +73,7 @@ jobs:
 
   release:
     name: Create GitHub Release
-    needs: build
+    needs: [ determine-version, build ]
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
     permissions:
@@ -63,4 +82,5 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          name: "${{ github.ref_name }}"
+          name: "${{ needs.determine-version.outputs.version }}"
+          prerelease: ${{ needs.determine-version.outputs.is-prerelease }}
