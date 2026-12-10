@@ -27,3 +27,7 @@ _site/
 /docfx-generated/
 /docfx-documentation/
 /RemoteAppTestClientPython/__pycache__/
+
+# JetBrains IDE folders (root and nested)
+.idea/
+**/.idea/
