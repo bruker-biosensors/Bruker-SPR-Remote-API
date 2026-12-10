@@ -2,9 +2,9 @@ name: .NET API
 
 on:
   push:
-    branches: [ master, main, net8 ]
+    branches: [ master, net8 ]
   pull_request:
-    branches: [ master, main ]
+    branches: [ master ]
   workflow_dispatch:
 
 jobs:
