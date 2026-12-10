@@ -8,6 +8,9 @@ on:
     branches: [ master ]
   workflow_dispatch:
 
+env:
+  VERSION: 1.1.0
+
 jobs:
   build:
     runs-on: windows-latest
@@ -22,10 +25,16 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build BrukerSprRemoteAPI (.NET Framework 4.8 & .NET 8)
-        run: dotnet build BrukerSprRemoteAPI/BrukerSprRemoteAPI.csproj --configuration Release
+        run: >
+          dotnet build BrukerSprRemoteAPI/BrukerSprRemoteAPI.csproj
+          --configuration Release
+          -p:Version=$env:VERSION
 
       - name: Build BrukerSprRemoteAPI.Client (.NET Framework 4.8 & .NET 8)
-        run: dotnet build BrukerSprRemoteAPI.Client/BrukerSprRemoteAPI.Client.csproj --configuration Release
+        run: >
+          dotnet build BrukerSprRemoteAPI.Client/BrukerSprRemoteAPI.Client.csproj
+          --configuration Release
+          -p:Version=$env:VERSION
 
       - name: Upload BrukerSprRemoteAPI Build Artifact
         uses: actions/upload-artifact@v4
