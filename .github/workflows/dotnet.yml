@@ -9,51 +9,47 @@ on:
   workflow_dispatch:
 
 jobs:
-  determine-version:
-    name: Determine Version
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.gitversion.outputs.semVer }}
-      is-prerelease: ${{ steps.gitversion.outputs.preReleaseLabel != '' }}
-    steps:
-      - name: Setup GitVersion
-        uses: gittools/actions/gitversion/setup@v5
-        with:
-          versionSpec: '7.0.x'
-
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-
-      - name: Execute GitVersion
-        id: gitversion
-        uses: gittools/actions/gitversion/execute@v5
-
   build:
-    needs: determine-version
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.minver.outputs.version }}
+      is-prerelease: ${{ steps.minver.outputs.is-prerelease }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
+      - name: Install minver-cli
+        run: dotnet tool install --global minver-cli
+
+      - name: Calculate version
+        id: minver
+        shell: pwsh
+        run: |
+          $version = minver --tag-prefix v
+          Write-Host "Version: $version"
+          "version=$version" >> $env:GITHUB_OUTPUT
+          $isPrerelease = ($version -match '^\d+\.\d+\.\d+-').ToString().ToLower()
+          "is-prerelease=$isPrerelease" >> $env:GITHUB_OUTPUT
+
       - name: Build BrukerSprRemoteAPI (.NET Framework 4.8 & .NET 8)
         run: >
           dotnet build BrukerSprRemoteAPI/BrukerSprRemoteAPI.csproj
           --configuration Release
-          -p:Version=${{ needs.determine-version.outputs.version }}
+          -p:Version=${{ steps.minver.outputs.version }}
 
       - name: Build BrukerSprRemoteAPI.Client (.NET Framework 4.8 & .NET 8)
         run: >
           dotnet build BrukerSprRemoteAPI.Client/BrukerSprRemoteAPI.Client.csproj
           --configuration Release
-          -p:Version=${{ needs.determine-version.outputs.version }}
+          -p:Version=${{ steps.minver.outputs.version }}
 
       - name: Upload BrukerSprRemoteAPI Build Artifact
         uses: actions/upload-artifact@v4
@@ -73,7 +69,7 @@ jobs:
 
   release:
     name: Create GitHub Release
-    needs: [ determine-version, build ]
+    needs: build
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
     permissions:
@@ -82,5 +78,5 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          name: "${{ needs.determine-version.outputs.version }}"
-          prerelease: ${{ needs.determine-version.outputs.is-prerelease }}
+          name: "${{ needs.build.outputs.version }}"
+          prerelease: ${{ needs.build.outputs.is-prerelease }}
