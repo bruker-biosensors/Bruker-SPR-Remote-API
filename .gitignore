@@ -31,3 +31,6 @@ _site/
 # JetBrains IDE folders (root and nested)
 .idea/
 **/.idea/
+
+# ReSharper/Rider per-user settings (root and nested)
+*.DotSettings.user
