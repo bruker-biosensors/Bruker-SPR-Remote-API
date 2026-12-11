@@ -19,6 +19,11 @@ jobs:
       is-prerelease: ${{ steps.determine-version.outputs.is-prerelease }}
       should-publish: ${{ steps.decide-on-publish.outputs.should-publish }}
     steps:
+      - name: Checkout Scripts
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
       - name: Determine Version
         id: determine-version
         shell: bash
@@ -28,21 +33,9 @@ jobs:
         run: |
           version="$FALLBACK_VERSION"
           is_prerelease=true
-
-          if [ "$REF_TYPE" = "tag" ]; then
-            # POSIX ERE version of https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string
-            semver_regex='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
-            # The tag may carry an optional 'v' or 'V' prefix, which is not part of the version
-            tag_version="${REF_NAME#[vV]}"
-            if [[ "$tag_version" =~ $semver_regex ]]; then
-              version="$tag_version"
-              # Capture group 4 of the SemVer regex is the prerelease part (including the leading '-'), empty if absent
-              if [ -n "${BASH_REMATCH[4]}" ]; then is_prerelease=true; else is_prerelease=false; fi
-            else
-              echo "::warning::Tag '$REF_NAME' is not a valid SemVer (optionally prefixed with v/V), using fallback $version"
-            fi
+          if [ "$REF_TYPE" = "tag" ] && parsed=$(bash .github/scripts/parse_version_tag.sh "$REF_NAME"); then
+            read -r version is_prerelease <<< "$parsed"
           fi
-
           echo "Version: $version (prerelease: $is_prerelease)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "is-prerelease=$is_prerelease" >> "$GITHUB_OUTPUT"
