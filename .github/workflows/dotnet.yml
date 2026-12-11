@@ -130,7 +130,9 @@ jobs:
 
       - name: Push Packages to nuget.org
         run: >
-          dotnet nuget push "packages/*.nupkg"
+          find packages -name '*.nupkg' -print -exec
+          dotnet nuget push {}
           --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate
+          \;
