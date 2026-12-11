@@ -20,7 +20,7 @@ jobs:
       should-publish: ${{ steps.decide-on-publish.outputs.should-publish }}
     steps:
       - name: Checkout Scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
 
@@ -58,10 +58,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
 
@@ -78,7 +78,7 @@ jobs:
           -p:Version=${{ needs.setup.outputs.version }}
 
       - name: Upload NuGet Packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: NuGet-Packages
           if-no-files-found: error
@@ -95,7 +95,7 @@ jobs:
       contents: write
     steps:
       - name: Download NuGet Packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: NuGet-Packages
           path: packages
