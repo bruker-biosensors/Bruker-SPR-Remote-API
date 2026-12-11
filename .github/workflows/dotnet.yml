@@ -101,8 +101,17 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Download NuGet Packages
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*-Package"
+          path: packages
+          merge-multiple: true
+
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
           name: "${{ needs.setup.outputs.version }}"
           prerelease: ${{ needs.setup.outputs.is-prerelease }}
+          files: packages/*
+          fail_on_unmatched_files: true
