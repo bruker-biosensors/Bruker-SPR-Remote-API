@@ -77,20 +77,13 @@ jobs:
           --configuration Release
           -p:Version=${{ needs.setup.outputs.version }}
 
-      - name: Upload BrukerSprRemoteAPI Build Artifact
+      - name: Upload NuGet Packages
         uses: actions/upload-artifact@v4
         with:
-          name: BrukerSprRemoteAPI-Package
+          name: NuGet-Packages
           if-no-files-found: error
           path: |
             BrukerSprRemoteAPI/bin/Release/*.nupkg
-            
-      - name: Upload BrukerSprRemoteAPI.Client Build Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: BrukerSprRemoteAPI.Client-Package
-          if-no-files-found: error
-          path: |
             BrukerSprRemoteAPI.Client/bin/Release/*.nupkg
 
   release:
@@ -104,14 +97,13 @@ jobs:
       - name: Download NuGet Packages
         uses: actions/download-artifact@v4
         with:
-          pattern: "*-Package"
+          name: NuGet-Packages
           path: packages
-          merge-multiple: true
 
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
           name: "${{ needs.setup.outputs.version }}"
           prerelease: ${{ needs.setup.outputs.is-prerelease }}
-          files: packages/*
+          files: packages/**
           fail_on_unmatched_files: true
