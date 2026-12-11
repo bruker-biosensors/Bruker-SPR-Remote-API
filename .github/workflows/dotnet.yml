@@ -9,47 +9,68 @@ on:
   workflow_dispatch:
 
 jobs:
+  determine-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      is-prerelease: ${{ steps.version.outputs.is-prerelease }}
+      should-be-released: ${{ steps.version.outputs.should-be-released }}
+    steps:
+      - name: Determine version
+        id: version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          version="0.0.0-dev"
+          is_prerelease=true
+          should_be_released=false
+
+          if [ "$REF_TYPE" = "tag" ]; then
+            # POSIX ERE version of https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string
+            semver_regex='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+            # The tag may carry an optional 'v' or 'V' prefix, which is not part of the version
+            tag_version="${REF_NAME#[vV]}"
+            if [[ "$tag_version" =~ $semver_regex ]]; then
+              version="$tag_version"
+              should_be_released=true
+              # Capture group 4 of the SemVer regex is the prerelease part (including the leading '-'), empty if absent
+              if [ -n "${BASH_REMATCH[4]}" ]; then is_prerelease=true; else is_prerelease=false; fi
+            else
+              echo "::warning::Tag '$REF_NAME' is not a valid SemVer (optionally prefixed with v/V), using fallback $version and skipping release"
+            fi
+          fi
+
+          echo "Version: $version (prerelease: $is_prerelease)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "is-prerelease=$is_prerelease" >> "$GITHUB_OUTPUT"
+          echo "should-be-released=$should_be_released" >> "$GITHUB_OUTPUT"
+
   build:
     runs-on: windows-latest
-    outputs:
-      version: ${{ steps.minver.outputs.version }}
-      is-prerelease: ${{ steps.minver.outputs.is-prerelease }}
+    needs: determine-version
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Install minver-cli
-        run: dotnet tool install --global minver-cli
-
-      - name: Calculate version
-        id: minver
-        shell: pwsh
-        run: |
-          $version = minver --tag-prefix v
-          Write-Host "Version: $version"
-          "version=$version" >> $env:GITHUB_OUTPUT
-          $isPrerelease = ($version -match '^\d+\.\d+\.\d+-').ToString().ToLower()
-          "is-prerelease=$isPrerelease" >> $env:GITHUB_OUTPUT
-
       - name: Build BrukerSprRemoteAPI (.NET Framework 4.8 & .NET 8)
         run: >
           dotnet build BrukerSprRemoteAPI/BrukerSprRemoteAPI.csproj
           --configuration Release
-          -p:Version=${{ steps.minver.outputs.version }}
+          -p:Version=${{ needs.determine-version.outputs.version }}
 
       - name: Build BrukerSprRemoteAPI.Client (.NET Framework 4.8 & .NET 8)
         run: >
           dotnet build BrukerSprRemoteAPI.Client/BrukerSprRemoteAPI.Client.csproj
           --configuration Release
-          -p:Version=${{ steps.minver.outputs.version }}
+          -p:Version=${{ needs.determine-version.outputs.version }}
 
       - name: Upload BrukerSprRemoteAPI Build Artifact
         uses: actions/upload-artifact@v4
@@ -69,14 +90,14 @@ jobs:
 
   release:
     name: Create GitHub Release
-    needs: build
+    needs: [determine-version, build]
     runs-on: ubuntu-latest
-    if: github.ref_type == 'tag'
+    if: needs.determine-version.outputs.should-be-released == 'true'
     permissions:
       contents: write
     steps:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          name: "${{ needs.build.outputs.version }}"
-          prerelease: ${{ needs.build.outputs.is-prerelease }}
+          name: "${{ needs.determine-version.outputs.version }}"
+          prerelease: ${{ needs.determine-version.outputs.is-prerelease }}
