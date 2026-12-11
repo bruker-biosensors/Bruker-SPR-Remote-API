@@ -52,11 +52,12 @@ jobs:
           echo "should-publish=$should_publish" >> "$GITHUB_OUTPUT"
 
   build:
+    name: Build
     runs-on: windows-latest
     needs: setup
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup .NET
