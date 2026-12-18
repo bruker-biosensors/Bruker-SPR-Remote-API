@@ -36,17 +36,20 @@ This shows how a web browser client written in HTML and JavaScript can interact 
 ## Documentation (DocFX)
 Documentation for the Bruker SPR Remote API is generated using [DocFX](https://dotnet.github.io/docfx/).
 
+The DocFX 2.82 tool requires the .NET 10 SDK; the .NET 8 SDK is also used to build the API project. The PDF outline script requires Python 3 and the pinned dependency in `.github/scripts/requirements-docfx.txt`.
+
 ### Building Documentation and PDF Locally
-To restore the local tool and generate the documentation along with `API_Doku.pdf`:
+To restore the local tool and generate the documentation along with `API_Doku.pdf` (with headings in the PDF document structure, but no printed TOC pages):
 ```bash
 dotnet tool restore
+python -m pip install -r .github/scripts/requirements-docfx.txt
 node .github/scripts/generate-docfx-regions.js
-dotnet docfx
+dotnet docfx build
+python .github/scripts/build_docfx_pdf.py
 ```
-To specifically run the PDF generation command:
+To regenerate the PDF after the HTML documentation has already been built:
 ```bash
-node .github/scripts/generate-docfx-regions.js
-dotnet docfx pdf
+python .github/scripts/build_docfx_pdf.py
 ```
 To build and serve the documentation locally with hot-reload:
 ```bash
@@ -57,6 +60,8 @@ dotnet docfx --serve
 ### CI/CD Pipeline
 DocFX is configured as a local .NET tool via `.config/dotnet-tools.json` and builds both HTML site and `API_Doku.pdf` in any CI/CD environment with:
 1. `dotnet tool restore`
-2. `node .github/scripts/generate-docfx-regions.js`
-3. `dotnet docfx`
+2. `python -m pip install -r .github/scripts/requirements-docfx.txt`
+3. `node .github/scripts/generate-docfx-regions.js`
+4. `dotnet docfx build`
+5. `python .github/scripts/build_docfx_pdf.py`
 An automated GitHub Actions workflow is provided at `.github/workflows/docs.yml` which produces and archives the web documentation and `API_Doku.pdf`.

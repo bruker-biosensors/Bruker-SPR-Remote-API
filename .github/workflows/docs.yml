@@ -19,12 +19,22 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PDF outline processing dependency
+        run: python -m pip install -r .github/scripts/requirements-docfx.txt
 
       - name: Restore .NET tools
         run: dotnet tool restore
@@ -35,8 +45,14 @@ jobs:
       - name: Generate API region metadata
         run: node .github/scripts/generate-docfx-regions.js
 
-      - name: Build Documentation and API_Doku.pdf with DocFX
-        run: dotnet docfx
+      - name: Build Documentation with DocFX
+        run: dotnet docfx build
+
+      - name: Build API_Doku.pdf with heading bookmarks
+        run: python .github/scripts/build_docfx_pdf.py
+
+      - name: Test PDF outline processing
+        run: python -B -m unittest discover -s .github/scripts -p "test_*.py"
         
       - name: Copy generated API_Doku.pdf
         if: |

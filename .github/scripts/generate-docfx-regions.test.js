@@ -89,6 +89,46 @@ test('creates unique heading IDs and overview links only for regions with method
   assert.equal(emptyCategory._hasApiRegions, false);
 });
 
+test('assigns unique PDF IDs to API detail headings without replacing existing anchors', () => {
+  const model = {
+    uid: 'BrukerSprRemoteAPI.Root',
+    id: 'root-anchor',
+    summary: '<h3 id="pdf-toc-brukersprremoteapi-root-parameters">Existing heading</h3>',
+    syntax: { parameters: [{}], return: {}, typeParameters: [{}] },
+    exceptions: [{}],
+    children: [
+      { uid: 'BrukerSprRemoteAPI.Root.First', name: [{ value: 'Repeated heading' }], syntax: { parameters: [{}], return: {} } },
+      { uid: 'BrukerSprRemoteAPI.Root.Second', name: [{ value: 'Repeated heading' }], syntax: { parameters: [{}], return: {} } },
+      { uid: 'BrukerSprRemoteAPI.Root.Third', fieldValue: {}, propertyValue: {}, eventType: {} }
+    ]
+  };
+
+  const transformed = postTransform(model);
+
+  assert.equal(transformed.id, 'root-anchor');
+  assert.deepEqual(transformed._pdfHeadingIds, {
+    parameters: 'pdf-toc-brukersprremoteapi-root-parameters-2',
+    returns: 'pdf-toc-brukersprremoteapi-root-returns',
+    typeParameters: 'pdf-toc-brukersprremoteapi-root-typeparameters',
+    exceptions: 'pdf-toc-brukersprremoteapi-root-exceptions'
+  });
+  assert.deepEqual(transformed.children.map(child => child._pdfHeadingIds), [
+    {
+      parameters: 'pdf-toc-brukersprremoteapi-root-first-parameters',
+      returns: 'pdf-toc-brukersprremoteapi-root-first-returns'
+    },
+    {
+      parameters: 'pdf-toc-brukersprremoteapi-root-second-parameters',
+      returns: 'pdf-toc-brukersprremoteapi-root-second-returns'
+    },
+    {
+      fieldValue: 'pdf-toc-brukersprremoteapi-root-third-fieldvalue',
+      propertyValue: 'pdf-toc-brukersprremoteapi-root-third-propertyvalue',
+      eventType: 'pdf-toc-brukersprremoteapi-root-third-eventtype'
+    }
+  ]);
+});
+
 test('transforms only method children on the target interface', () => {
   const model = {
     uid: 'BrukerSprRemoteAPI.IBrukerSprRemoteService',

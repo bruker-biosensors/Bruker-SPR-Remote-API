@@ -75,7 +75,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#syntax.parameters.0}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.parameters}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.parameters}}">{{__global.parameters}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
     <tr>
@@ -101,7 +101,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#syntax.return}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.returns}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.returns}}">{{__global.returns}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
     <tr>
@@ -121,7 +121,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#syntax.typeParameters.0}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.typeParameters}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.typeParameters}}">{{__global.typeParameters}}</h4>
 <dl class="parameters">
 {{/syntax.typeParameters.0}}
 {{#syntax.typeParameters}}
@@ -135,7 +135,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#fieldValue}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.fieldValue}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.fieldValue}}">{{__global.fieldValue}}</h4>
 <dl class="parameters">
   <dt>{{{type.specName.0.value}}}</dt>
   <dd>{{{description}}}</dd>
@@ -145,7 +145,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#propertyValue}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.propertyValue}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.propertyValue}}">{{__global.propertyValue}}</h4>
 <dl class="parameters">
   <dt>{{{type.specName.0.value}}}</dt>
   <dd>{{{description}}}</dd>
@@ -155,7 +155,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#eventType}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.eventType}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.eventType}}">{{__global.eventType}}</h4>
 <dl class="parameters">
   <dt>{{{type.specName.0.value}}}</dt>
   <dd>{{{description}}}</dd>
@@ -179,7 +179,7 @@ These methods may also be named procedures or assays.</p>
 
 {{#exceptions.0}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.exceptions}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.exceptions}}">{{__global.exceptions}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
     <tr>

@@ -99,7 +99,7 @@
 
 {{#syntax.parameters.0}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.parameters}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.parameters}}">{{__global.parameters}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
     <tr>
@@ -125,7 +125,7 @@
 
 {{#syntax.return}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.returns}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.returns}}">{{__global.returns}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
     <tr>
@@ -145,7 +145,7 @@
 
 {{#syntax.typeParameters.0}}
 <div class="print-keep-together">
-<h4 class="section">{{__global.typeParameters}}</h4>
+<h4 class="section" id="{{_pdfHeadingIds.typeParameters}}">{{__global.typeParameters}}</h4>
 <dl class="parameters">
 {{/syntax.typeParameters.0}}
 {{#syntax.typeParameters}}
