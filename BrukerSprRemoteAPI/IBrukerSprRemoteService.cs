@@ -15,37 +15,62 @@ namespace BrukerSprRemoteAPI
     ///
     /// ## Overview
     ///
-    /// The Bruker SPR Control Software's remote API allows client frameworks to connect to the Control Software remotely and run its most important operations like starting batch jobs or maintenance operations.
+    /// The Bruker SPR Control Software's remote API allows client frameworks to connect to the Control Software remotely and
+    /// run its most important operations like starting batch jobs or maintenance operations.
     ///
-    /// The implementation is based on the Microsoft Windows Communication Foundation (WCF) technology which allows to publish and configure several different endpoints to access the API by just changing the Control Software's configuration file. This allows to write clients using a wide range of different languages, connections, and protocols to talk to the API. In order to keep the API as flexible as possible, it does not support callbacks. Updates about the system's status must be obtained using polling.
+    /// The implementation is a REST API.
+    /// This allows to write clients using a wide range of different languages.
+    /// In order to keep the API as flexible as possible, it does not support callbacks.
+    /// Updates about the system's status must be obtained using polling.
     ///
-    /// As the API is specific for the control software it is highly recommended to have a brief understanding of what you can do with the control software, what the SPR machines of Bruker a capable of, and how they (in principle) work. For that it might be helpful to take a look into the manual of the control software, which can be found in the control software itself, by clicking on "Description" in the right side bar.
+    /// As the API is specific for the Control Software it is highly recommended to have a brief understanding of what you can do with the Control Software,
+    /// what the SPR machines of Bruker are capable of, and how they (in principle) work.
+    /// For that it might be helpful to take a look into the manual of the Control Software,
+    /// which can be found in the Control Software itself, by clicking on "Description" in the right side bar.
     ///
     /// ## Remote-Control Mode
     ///
-    /// Before a client can connect to the API, the Control Software must be switched to the remote-control mode. This mode disables most buttons of the user interface so a user in front of the device cannot interfere with the remote client's commands. The user can only check the status of the device and look at the data. The control software opens a server to which a client can connect. The current user is logged of from the control software when the server is started since the remote-control mode uses a dedicated user account with special permissions.
+    /// Before a client can connect to the API, the Control Software must be switched to the remote-control mode.
+    /// This mode disables most buttons of the user interface.
+    /// So a user in front of the device cannot interfere with the remote client's commands.
+    /// The user can only check the status of the device and look at the data.
+    /// The Control Software opens a server to which a client can connect.
+    /// The current user is logged off from the Control Software when the server is started
+    /// since the remote-control mode uses a dedicated user account with special permissions.
     ///
     /// The remote-control mode is started by clicking the "Remote Server" tile on the Control Software's home screen.
     ///
     /// ![Remote Server Tile](~/media/img-0001.png)
     ///
-    /// You will get to a new page where you can see a graph with the application's recorded data and a log table showing messages that are exchanged between server and client. Once the server is started, all navigation buttons of the user interface are blocked, and it is not possible to leave the page while the server is running.
+    /// You will get to a new page where you can see a graph with the application's recorded data
+    /// and a log table showing messages that are exchanged between server and client.
+    /// Once the server is started, all navigation buttons of the user interface are blocked,
+    /// and it is not possible to leave the page while the server is running.
     ///
-    /// Message boxes that are displayed during the regular operation of the Control Software are intercepted and handled by the server to avoid that the software gets blocked while a dialog is shown. Dialogs that allow more than one possible answer can be configured in the file "RemoteServiceDialogResults.xml" which is part of the Control Software's installation.
+    /// Message boxes that are displayed during the regular operation of the Control Software
+    /// are intercepted and handled by the server to avoid that the software gets blocked while a dialog is shown.
+    /// Dialogs that allow more than one possible answer can be configured in the file "RemoteServiceDialogResults.xml"
+    /// which is part of the Control Software's installation.
     ///
     /// ## Simulation Mode
     ///
     /// The purpose of the simulation mode is to allow users to plan their assays without using a real machine. It may also be useful for the developers of lab automation frameworks who integrate the SPR device into their framework. The software is automatically started in simulation mode if no machine is connected.
     ///
-    /// There is also a feature to simulate errors. It is implemented as batch command ("Throw Error" which you will find in the Method Editor) which can also be used for nonremote testing. The command has no parameters to select. The command will throw an exception when it is executed during a batch job and cause the job to crash with an error message. In order to use the command, you first have to enable it. To do so you have to go to the folder <installation directory of the control software>/Racks and edit the file `CommandPrototypesSPR32.xml`. At the end of this file you fill find a `BatchMethodElement` with the `<Name>Throw Error</Name>`. Remove `<!--` before `<BatchMethodElement ...>` and the `-->` after `</BatchMethodElement>` and save the file. Afterwards you have to restart the software. To simulate an error, you have to create a new method with the Method Editor and add the command "Throw Error" to this newly created method. You can also add additional commands before and after the "Throw Error" command and you can add multiple "Throw error" commands.
+    /// There is also a feature to simulate errors. It is implemented as batch command ("Throw Error" which you will find in the Method Editor) which can also be used for nonremote testing. The command has no parameters to select. The command will throw an exception when it is executed during a batch job and cause the job to crash with an error message. In order to use the command, you first have to enable it. To do so you have to go to the folder <installation directory of the Control Software>/Racks and edit the file `CommandPrototypesSPR32.xml`. At the end of this file you fill find a `BatchMethodElement` with the `<Name>Throw Error</Name>`. Remove `<!--` before `<BatchMethodElement ...>` and the `-->` after `</BatchMethodElement>` and save the file. Afterwards you have to restart the software. To simulate an error, you have to create a new method with the Method Editor and add the command "Throw Error" to this newly created method. You can also add additional commands before and after the "Throw Error" command and you can add multiple "Throw error" commands.
     ///
     /// ## Endpoint Configuration
     ///
-    /// The endpoints to which clients can connect are configured in the Control Software's `app.config` file. Endpoints can be configured for different transfer protocols (TCP or HTTP). Clients can either run locally on the same PC like the Control Software or access the API via a network connection. The base addresses for the endpoints can also be configured. By default, the base address for HTTP endpoints is 9001, resp. 9002 for TCP connections.
+    /// The only available endpoint to which clients can connect is the WebHttp endpoint which is available on port 9001.
+    /// Clients can either run locally on the same PC like the Control Software or access the API via a network connection.
     ///
-    /// Once the remote-control server of the Control Software has been started you can check that it is running by entering the URI `http://localhost:9001/bruker-spr/` into a web browser's address field on the computer on which the Control Software is running. You can also do this from a different computer if "localhost" is replaced with the IP address of the Control Software's PC. Of course, the port 9001 must be open to the outside to do this.
+    /// Once the remote-control server of the Control Software has been started
+    /// you can check that it is running by entering the URI `http://localhost:9001/bruker-spr/` into a web browser's address field
+    /// on the computer on which the Control Software is running.
+    /// You can also do this from a different computer if "localhost" is replaced with the IP address of the Control Software's PC.
+    /// Of course, the port 9001 must be open to the outside to do this.
     ///
-    /// You can also use the JSON endpoint to transfer commands directly from the browser to the control software. Some examples:
+    /// You can also transfer commands directly from the browser to the Control Software.
+    /// Some examples:
     ///
     /// * `http://localhost:9001/bruker-spr/GetOperationMode` gets the current operation mode as an integer. The meaning of the value can be picked from the table in the Interface Description section.
     /// * `http://localhost:9001/bruker-spr/GetNamesOfMaintenanceProcedures` will return a list of names of all maintenance commands that can be run remotely in JSON format.
@@ -53,27 +78,31 @@ namespace BrukerSprRemoteAPI
     ///
     /// ## Client Implementation
     ///
-    /// Because the server provides several endpoints, there are many ways to implement a client. We do not provide any client applications which are intended for real usage, however there are several demo clients that show how a client application can use the API. You can download the code of these demo clients at https://github.com/BrukerSPR/Bruker-SPR-Remote-API.
+    /// We do not provide any client applications which are intended for real usage,
+    /// however there are several demo clients that show how a client application can use the API.
+    /// You can download the code of these demo clients at https://github.com/bruker-biosensors/Bruker-SPR-Remote-API.
     ///
     /// ### C#
     ///
-    /// The C# implementation can be found in the RemoteAppTestClient project. It is a Windows Forms application where the client object is based on the `System.ServiceModel.ClientBase` class using a `IClientChannel` that implements the same data contract interface as the server. The application provides controls to test almost all methods of the API and connects to the service using webHttp or TCP. The connection can be configured in the application's config file.
-    ///
-    /// ### C++
-    ///
-    /// Two options are given to create a C++ client. Option number 1 depends on Microsoft and its `WebServices.dll`. This way is described in the `ReadMe.txt` of the RemoteAppTestClientConsoleNetTCP project. The 2nd option is platform independent, uses gSOAP and is described in the `ReadMe.txt` of the RemoteAppTestClientConsole project. Both options do not have a hard-coded connection and their classes (`*.c`/`*.cpp` and `*.h` files) are generated with the described tools (see the specific `ReadMe.txt`).
-    ///
-    /// Both demo applications are simple console applications providing the same features. Their usage is self-explanatory. After launching them they ask the user to enter a connection URI (or choose the default) and then offer different options which the user can select by entering the corresponding key.
+    /// The C# implementation can be found in the RemoteAppTestClient project.
+    /// It is a Windows Forms running in .net-framework 4.8 or .net8.
+    /// The application provides controls to test almost all methods of the API and connects to the service using webHttp.
     ///
     /// ### Python, Java Script or other Web Languages
     ///
-    /// The webHttp endpoint can also be accessed using an arbitrary web browser. The data exchanged is based on JSON and requests can be submitted by just typing into the browser's address bar. It is hence easy to write a client in "web languages" like Python or Java Script.
+    /// The webHttp endpoint can also be accessed using an arbitrary web browser.
+    /// The data exchanged is based on JSON and requests can be submitted by just typing into the browser's address bar.
+    /// It is hence easy to write a client in "web languages" like Python or Java Script.
     ///
     /// A python example can be found in the RemoteAppTestClientPython project. It uses the `BrukerSprRemoteAPI` package which provides the `BrukerSprRemoteAPI` class to call the remote API functions and a `Tools` class providing helper methods. These classes make it trivial to write a simple script to enqueue operations. An example for such a script is `RemoteAppTestClientPython.py`.
     ///
     /// ## Interface Description
     ///
-    /// In order to keep the client implementation as flexible as possible, our server does not use callbacks. This means that the server is not capable of contacting the client framework actively if an error has occurred or the state of the software has changed. The client must ask in regular intervals instead (polling). Messages by the control software are queued in a thread-safe queue instead. The arguments and return types are restricted to very fundamental types like numbers, Boolean values, strings, and arrays.
+    /// In order to keep the client implementation as flexible as possible, our server does not use callbacks.
+    /// This means that the server is not capable of contacting the client framework actively
+    /// if an error has occurred or the state of the software has changed. The client must ask in regular intervals instead (polling).
+    /// Messages by the Control Software are queued in a thread-safe queue instead.
+    /// The arguments and return types are restricted to very fundamental types like numbers, Boolean values, strings, and arrays.
     /// ]]>
     /// </summary>
 #if NET48
