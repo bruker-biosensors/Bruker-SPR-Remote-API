@@ -1,12 +1,12 @@
 import re
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
 from build_docfx_pdf import (
-    HEADING_RE,
     MARKER_PREFIX,
     OUTPUT_DIR,
     PDF_PATH,
@@ -14,6 +14,23 @@ from build_docfx_pdf import (
     instrument_html,
     rewrite_pdf_outline,
 )
+
+
+class _OutlineHeadingCounter(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.count = 0
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag not in {f"h{level}" for level in range(1, 7)}:
+            return
+        is_section_heading = tag == "h4" and any(
+            name.lower() == "class" and value is not None and "section" in value.split()
+            for name, value in attrs
+        )
+        if not is_section_heading:
+            self.count += 1
 
 
 class BuildDocfxPdfTests(unittest.TestCase):
@@ -34,6 +51,33 @@ class BuildDocfxPdfTests(unittest.TestCase):
                 title="Foo & Bar",
             )
         ])
+
+    def test_excludes_only_h4_section_headings_and_preserves_heading_order(self):
+        html = (
+            "<html><head></head><body>"
+            "<h1>Parent</h1>"
+            '<h4 class="section">Quoted exclusion</h4>'
+            '<h4 class="intro section detail">Multi-class exclusion</h4>'
+            "<h4 class=section data-kind=generated>Unquoted exclusion</h4>"
+            '<h4 class="subsection">Subsection</h4>'
+            '<h4 class="sectional">Sectional</h4>'
+            '<h4 data-class="section">Data class</h4>'
+            '<h3 class="section">Other heading level</h3>'
+            "<h4>Plain heading</h4>"
+            "</body></html>"
+        )
+
+        instrumented, markers = instrument_html(html, 0, "filter-test")
+
+        self.assertEqual(
+            [marker.title for marker in markers],
+            ["Parent", "Subsection", "Sectional", "Data class", "Other heading level", "Plain heading"],
+        )
+        self.assertEqual([marker.order for marker in markers], list(range(6)))
+        self.assertIn('<h4 class="section">Quoted exclusion</h4>', instrumented)
+        self.assertIn('<h4 class="intro section detail">Multi-class exclusion</h4>', instrumented)
+        self.assertIn("<h4 class=section data-kind=generated>Unquoted exclusion</h4>", instrumented)
+        self.assertEqual(instrumented.count('class="docfx-pdf-outline-marker"'), 6)
 
     def test_rewrites_pdf_outline_in_page_order_with_levels_destinations_and_links_preserved(self):
         marker_specs = [
@@ -105,10 +149,11 @@ class BuildDocfxPdfTests(unittest.TestCase):
 
         reader = PdfReader(str(PDF_PATH))
         flattened = self._flatten_outline(reader.outline)
-        html_heading_count = sum(
-            len(HEADING_RE.findall(html_path.read_text(encoding="utf-8")))
-            for html_path in OUTPUT_DIR.rglob("*.html")
-        )
+        html_heading_count = 0
+        for html_path in OUTPUT_DIR.rglob("*.html"):
+            heading_counter = _OutlineHeadingCounter()
+            heading_counter.feed(html_path.read_text(encoding="utf-8"))
+            html_heading_count += heading_counter.count
         marker_uris = [
             str(action.get("/URI"))
             for page in reader.pages

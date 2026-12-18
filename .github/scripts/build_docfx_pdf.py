@@ -62,10 +62,32 @@ class _TextExtractor(HTMLParser):
             self.parts.append(data)
 
 
+class _StartTagParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tag: str | None = None
+        self.attributes: list[tuple[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.tag = tag.lower()
+        self.attributes = attrs
+
+
 def _plain_heading_text(markup: str) -> str:
     extractor = _TextExtractor()
     extractor.feed(markup)
     return " ".join(" ".join(extractor.parts).split())
+
+
+def _is_section_heading(opening: str, level: int) -> bool:
+    if level != 4:
+        return False
+    parser = _StartTagParser()
+    parser.feed(opening)
+    return parser.tag == "h4" and any(
+        name.lower() == "class" and value is not None and "section" in value.split()
+        for name, value in parser.attributes
+    )
 
 
 def _add_heading_class(opening: str) -> str:
@@ -84,6 +106,8 @@ def instrument_html(content: str, first_order: int, run_id: str) -> tuple[str, l
 
     def replace_heading(match: re.Match[str]) -> str:
         level = int(match.group("level"))
+        if _is_section_heading(match.group("opening"), level):
+            return match.group(0)
         title = _plain_heading_text(match.group("body")) or "Untitled heading"
         order = first_order + len(markers)
         uri = f"{MARKER_PREFIX}{run_id}/{order}"

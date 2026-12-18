@@ -39,7 +39,7 @@ Documentation for the Bruker SPR Remote API is generated using [DocFX](https://d
 The DocFX 2.82 tool requires the .NET 10 SDK; the .NET 8 SDK is also used to build the API project. The PDF outline script requires Python 3 and the pinned dependency in `.github/scripts/requirements-docfx.txt`.
 
 ### Building Documentation and PDF Locally
-To restore the local tool and generate the documentation along with `API_Doku.pdf` (with headings in the PDF document structure, but no printed TOC pages):
+To restore the local tool and generate the documentation along with `API_Doku.pdf` (with headings in the PDF document structure except `h4.section`, and no printed TOC pages):
 ```bash
 dotnet tool restore
 python -m pip install -r .github/scripts/requirements-docfx.txt
