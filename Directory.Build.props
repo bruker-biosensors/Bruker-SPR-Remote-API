@@ -6,6 +6,9 @@
     <Copyright>Copyright © $([System.DateTime]::UtcNow.ToString("yyyy")), Bruker Daltonics GmbH &amp; Co KG</Copyright>
   </PropertyGroup>
 
+  <!-- Project Metadata -->
+  <Authors>Tobias Ernst, Dirk Dammann</Authors>
+
   <!-- General settings -->
   <PropertyGroup>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

@@ -1,4 +1,7 @@
 # Bruker-SPR-Remote-API
+
+[![NuGet Version](https://img.shields.io/nuget/v/BrukerSprRemoteAPI.svg)](https://www.nuget.org/packages/BrukerSprRemoteAPI/)
+
 The SPR machines of Bruker offer a remote API to allow client frameworks to connect to the control software of the machine to remotely run operations like starting batch jobs or maintenance operations.
 To find out more about the SPR machines please go to: [https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions/surface-plasmon-resonance.html](https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions/surface-plasmon-resonance.html).
 
