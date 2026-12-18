@@ -2,12 +2,12 @@
 
   <!-- Company information -->
   <PropertyGroup>
+	<RepoDir>$(MSBuildThisFileDirectory)</RepoDir>
     <Company>Bruker Daltonics GmbH &amp; Co KG</Company>
     <Copyright>Copyright © $([System.DateTime]::UtcNow.ToString("yyyy")), Bruker Daltonics GmbH &amp; Co KG</Copyright>
+	<!-- Project Metadata -->
+	<Authors>Tobias Ernst, Dirk Dammann</Authors>
   </PropertyGroup>
-
-  <!-- Project Metadata -->
-  <Authors>Tobias Ernst, Dirk Dammann</Authors>
 
   <!-- General settings -->
   <PropertyGroup>
