@@ -13,9 +13,11 @@
     <RepositoryUrl>https://github.com/bruker-biosensors/Bruker-SPR-Remote-API</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/bruker-biosensors/Bruker-SPR-Remote-API</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
     <None Include="..\LICENSE" Pack="true" PackagePath="\" />
   </ItemGroup>
 
