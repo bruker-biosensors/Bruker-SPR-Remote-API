@@ -46,6 +46,9 @@
         "Footnotes"
       ]
     },
+    "globalMetadataFiles": [
+      ".docfx/service-api-regions.json"
+    ],
     "globalMetadata": {
       "_appName": "Bruker SPR Remote API",
       "_appTitle": "Bruker SPR Remote API Documentation",

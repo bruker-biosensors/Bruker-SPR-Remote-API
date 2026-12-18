@@ -2,7 +2,7 @@
 
 [![NuGet Version](https://img.shields.io/nuget/v/BrukerSprRemoteAPI.svg)](https://www.nuget.org/packages/BrukerSprRemoteAPI/)
 
-The SPR machines of Bruker offer a remote API to allow client frameworks to connect to the control software of the machine to remotely run operations like starting batch jobs or maintenance operations.
+The SPR machines of Bruker offer a remote API to allow client frameworks to connect to the Control Software of the machine to remotely run operations like starting batch jobs or maintenance operations.
 To find out more about the SPR machines please go to: [https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions/surface-plasmon-resonance.html](https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions/surface-plasmon-resonance.html).
 
 ## Overview
@@ -40,19 +40,23 @@ Documentation for the Bruker SPR Remote API is generated using [DocFX](https://d
 To restore the local tool and generate the documentation along with `API_Doku.pdf`:
 ```bash
 dotnet tool restore
+node .github/scripts/generate-docfx-regions.js
 dotnet docfx
 ```
 To specifically run the PDF generation command:
 ```bash
+node .github/scripts/generate-docfx-regions.js
 dotnet docfx pdf
 ```
 To build and serve the documentation locally with hot-reload:
 ```bash
+node .github/scripts/generate-docfx-regions.js
 dotnet docfx --serve
 ```
 
 ### CI/CD Pipeline
 DocFX is configured as a local .NET tool via `.config/dotnet-tools.json` and builds both HTML site and `API_Doku.pdf` in any CI/CD environment with:
 1. `dotnet tool restore`
-2. `dotnet docfx`
+2. `node .github/scripts/generate-docfx-regions.js`
+3. `dotnet docfx`
 An automated GitHub Actions workflow is provided at `.github/workflows/docs.yml` which produces and archives the web documentation and `API_Doku.pdf`.

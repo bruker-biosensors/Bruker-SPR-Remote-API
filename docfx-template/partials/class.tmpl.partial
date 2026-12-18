@@ -29,19 +29,41 @@
 {{/_splitReference}}
 
 {{#inMethod}}
-<p>All available API methods are described in the following. Whenever &quot;method&quot; (or &quot;methods&quot;) is part of the name of the API method or its description, not the API method is meant but the methods that can be created and run with the control software. These methods may also be named procedures.</p>
+<p>All available API methods are described in the following.
+Whenever &quot;method&quot; (or &quot;methods&quot;) is part of the name of the API method or its description,
+not the API method is meant but the methods that can be created and run with the Control Software.
+These methods may also be named procedures or assays.</p>
+{{#_hasApiRegions}}
+<p>For a better overview the methods are grouped in the following sub sections:</p>
+<ul class="api-regions">
+{{#_apiRegions}}
+  <li><a href="#{{id}}">{{name}}</a></li>
+{{/_apiRegions}}
+</ul>
+{{/_hasApiRegions}}
 {{/inMethod}}
 
 {{#children}}
+{{#_apiRegionHeading}}
+<h3 class="section api-region" id="{{_apiRegionId}}">{{_apiRegionHeading}}</h3>
+{{/_apiRegionHeading}}
 
 {{#overload}}
 <a id="{{id}}" data-uid="{{uid}}"></a>
 {{/overload}}
 
+{{#_apiRegionTitle}}
+<h4 id="{{id}}" data-uid="{{uid}}" data-api-region="{{_apiRegionTitle}}">
+  {{name.0.value}}
+  {{#sourceurl}}<a class="header-action link-secondary" title="View source" href="{{sourceurl}}"><i class="bi bi-code-slash"></i></a>{{/sourceurl}}
+</h4>
+{{/_apiRegionTitle}}
+{{^_apiRegionTitle}}
 <h3 id="{{id}}" data-uid="{{uid}}">
   {{name.0.value}}
   {{#sourceurl}}<a class="header-action link-secondary" title="View source" href="{{sourceurl}}"><i class="bi bi-code-slash"></i></a>{{/sourceurl}}
 </h3>
+{{/_apiRegionTitle}}
 
 <div class="markdown level1 summary">{{{summary}}}</div>
 <div class="markdown level1 conceptual">{{{conceptual}}}</div>

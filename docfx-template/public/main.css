@@ -36,9 +36,17 @@
   page-break-before: always;
   break-before: page;
 }
-
+/* Make sections better visible */
 h2 {
   font-weight: 700;
+}
+
+h4, .h4 {
+  font-size-adjust: 0.45;
+}
+
+h4.section {
+    font-size-adjust: 0.4;
 }
 
 /* Page borders / margins for PDF and Print */

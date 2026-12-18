@@ -29,6 +29,12 @@ jobs:
       - name: Restore .NET tools
         run: dotnet tool restore
 
+      - name: Test API region processing
+        run: node --test .github/scripts/generate-docfx-regions.test.js
+
+      - name: Generate API region metadata
+        run: node .github/scripts/generate-docfx-regions.js
+
       - name: Build Documentation and API_Doku.pdf with DocFX
         run: dotnet docfx
         
