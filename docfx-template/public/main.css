@@ -41,6 +41,10 @@ h2 {
   font-weight: 700;
 }
 
+h3.section {
+  margin-top: 2rem;
+}
+
 h4, .h4 {
   font-size-adjust: 0.45;
   margin-top: 1.5rem;
@@ -120,6 +124,17 @@ pre {
   .print-keep-together > h4.section {
     page-break-after: avoid;
     break-after: avoid-page;
+  }
+
+  h4 {
+    page-break-after: avoid;
+    break-after: avoid-page;
+  }
+
+  h4 + p,
+  h4 + .markdown > p:first-child {
+    page-break-before: avoid;
+    break-before: avoid-page;
   }
 
   .markdown.summary img[src*="Logo_Bruker"] {
