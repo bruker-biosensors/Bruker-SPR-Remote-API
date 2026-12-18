@@ -98,6 +98,7 @@
 </script>
 
 {{#syntax.parameters.0}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.parameters}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
@@ -119,9 +120,11 @@
 {{#syntax.parameters.0}}
   </tbody>
 </table>
+</div>
 {{/syntax.parameters.0}}
 
 {{#syntax.return}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.returns}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
@@ -137,9 +140,11 @@
     </tr>
   </tbody>
 </table>
+</div>
 {{/syntax.return}}
 
 {{#syntax.typeParameters.0}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.typeParameters}}</h4>
 <dl class="parameters">
 {{/syntax.typeParameters.0}}
@@ -149,6 +154,7 @@
 {{/syntax.typeParameters}}
 {{#syntax.typeParameters.0}}
 </dl>
+</div>
 {{/syntax.typeParameters.0}}
 
 {{#implements.0}}

@@ -43,12 +43,32 @@ h2 {
 
 h4, .h4 {
   font-size-adjust: 0.45;
+  margin-top: 1.5rem;
 }
 
 h4.section {
-    font-size-adjust: 0.4;
+  font-size-adjust: 0.4;
+  margin-top: 0rem!important;
+  margin-bottom: 0.1rem!important;
 }
 
+/* Decrease the spacing between paragraphs */
+p {
+  margin-bottom: 0.5rem!important;
+}
+
+pre code.hljs {
+  padding: 0.5em!important;
+  margin-bottom: 0.1rem!important;
+}
+
+pre {
+  margin-bottom: 0.1rem!important;
+}
+
+.table {
+  margin-bottom: 0.5rem!important;
+}
 /* Page borders / margins for PDF and Print */
 @page {
   size: A4;
@@ -90,6 +110,16 @@ h4.section {
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .print-keep-together {
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+  }
+
+  .print-keep-together > h4.section {
+    page-break-after: avoid;
+    break-after: avoid-page;
   }
 
   .markdown.summary img[src*="Logo_Bruker"] {

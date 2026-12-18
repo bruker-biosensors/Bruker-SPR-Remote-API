@@ -74,6 +74,7 @@ These methods may also be named procedures or assays.</p>
 </div>
 
 {{#syntax.parameters.0}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.parameters}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
@@ -95,9 +96,11 @@ These methods may also be named procedures or assays.</p>
 {{#syntax.parameters.0}}
   </tbody>
 </table>
+</div>
 {{/syntax.parameters.0}}
 
 {{#syntax.return}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.returns}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
@@ -113,9 +116,11 @@ These methods may also be named procedures or assays.</p>
     </tr>
   </tbody>
 </table>
+</div>
 {{/syntax.return}}
 
 {{#syntax.typeParameters.0}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.typeParameters}}</h4>
 <dl class="parameters">
 {{/syntax.typeParameters.0}}
@@ -125,30 +130,37 @@ These methods may also be named procedures or assays.</p>
 {{/syntax.typeParameters}}
 {{#syntax.typeParameters.0}}
 </dl>
+</div>
 {{/syntax.typeParameters.0}}
 
 {{#fieldValue}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.fieldValue}}</h4>
 <dl class="parameters">
   <dt>{{{type.specName.0.value}}}</dt>
   <dd>{{{description}}}</dd>
 </dl>
+</div>
 {{/fieldValue}}
 
 {{#propertyValue}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.propertyValue}}</h4>
 <dl class="parameters">
   <dt>{{{type.specName.0.value}}}</dt>
   <dd>{{{description}}}</dd>
 </dl>
+</div>
 {{/propertyValue}}
 
 {{#eventType}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.eventType}}</h4>
 <dl class="parameters">
   <dt>{{{type.specName.0.value}}}</dt>
   <dd>{{{description}}}</dd>
 </dl>
+</div>
 {{/eventType}}
 
 {{/syntax}}
@@ -166,6 +178,7 @@ These methods may also be named procedures or assays.</p>
 {{/remarks}}
 
 {{#exceptions.0}}
+<div class="print-keep-together">
 <h4 class="section">{{__global.exceptions}}</h4>
 <table class="table table-bordered table-condensed">
   <thead>
@@ -185,6 +198,7 @@ These methods may also be named procedures or assays.</p>
 {{#exceptions.0}}
   </tbody>
 </table>
+</div>
 {{/exceptions.0}}
 
 {{#seealso.0}}
