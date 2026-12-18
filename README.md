@@ -6,7 +6,7 @@ The SPR machines of Bruker offer a remote API to allow client frameworks to conn
 To find out more about the SPR machines please go to: [https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions/surface-plasmon-resonance.html](https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions/surface-plasmon-resonance.html).
 
 ## Overview
-In this repository you will find the code of the demo clients mentioned in the documentation of the Bruker SPR Remote API, which is also part of this repository (see [API_Doku.pdf](https://github.com/BrukerSPR/Bruker-SPR-Remote-API/blob/master/API_Doku.pdf)). Each demo client has its own independent project. A brief description of the demo clients can be found in the following sections.
+In this repository you will find the code of the demo clients mentioned in the documentation of the Bruker SPR Remote API, which is also part of this repository (see [API_Doku.pdf](https://github.com/bruker-biosensors/Bruker-SPR-Remote-API/blob/master/API_Doku.pdf)). Each demo client has its own independent project. A brief description of the demo clients can be found in the following sections.
 
 ## Connecting to the API
 The Bruker SPR Remote API is a REST API.

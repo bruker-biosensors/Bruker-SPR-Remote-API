@@ -23,6 +23,7 @@
 .markdown.summary > h1:first-of-type,
 #the-bruker-spr-remote-api {
   font-weight: 700;
+  font-size-adjust: 0.7;
   clear: both;
   margin-bottom: 30px;
   page-break-after: always;
@@ -34,6 +35,10 @@
 #overview {
   page-break-before: always;
   break-before: page;
+}
+
+h2 {
+  font-weight: 700;
 }
 
 /* Page borders / margins for PDF and Print */
