@@ -54,6 +54,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref }}
   build-python-api:
+    needs: build-docs
     uses: ./.github/workflows/python.yml
     permissions:
       contents: write
