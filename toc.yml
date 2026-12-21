@@ -10,6 +10,9 @@ items:
   - uid: BrukerSprRemoteAPI.OperationMode
     name: OperationMode
     type: Enum
+  - uid: BrukerSprRemoteAPI.DockState
+    name: DockState
+    type: Enum
   - uid: BrukerSprRemoteAPI.ErrorTypes
     name: ErrorTypes
     type: Class

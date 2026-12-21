@@ -753,7 +753,7 @@ namespace BrukerSprRemoteAPI
         #region Status
 
         /// <summary>
-        /// Gets the current operation mode of the device. The meaning of the return value can be found in the <see cref="OperationMode"/> documentation.
+        /// Gets the current operation mode of the device. The meaning of the return value can be found in the section <see cref="OperationMode"/>.
         /// </summary>
         /// <category>Status.</category>
         /// <returns>Integer value representing the operation mode.
@@ -768,10 +768,11 @@ namespace BrukerSprRemoteAPI
         int GetOperationMode();
 
         /// <summary>
-        /// Checks whether a chip is docked. Returns '1' = docked, '0' = undocked, '-1' = unknown.
+        /// Gets whether a chip is docked. The meaning of the return value can be found in the section <see cref="DockState"/>.
         /// </summary>
         /// <category>Status.</category>
-        /// <returns>1 = docked, 0 = undocked, -1 = unknown.</returns>
+        /// <returns>Integer value representing the dock state.
+        /// See <see cref="DockState"/> for further details.</returns>
 #if NET48
         [OperationContract]
         [WebGet(ResponseFormat = WebMessageFormat.Json)]
