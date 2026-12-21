@@ -419,7 +419,7 @@ class BrukerSprRemoteAPI:
 
     def GetOperationMode(self) -> int :
         """
-        Gets the current operation mode of the device. The meaning of the return value can be found in the OperationMode documentation.
+        Gets the current operation mode of the device. The meaning of the return value can be found in the section OperationMode.
 
         :return: Integer value representing the operation mode. See OperationMode for further details.
         """
@@ -427,9 +427,9 @@ class BrukerSprRemoteAPI:
 
     def IsChipDocked(self) -> int :
         """
-        Checks whether a chip is docked. Returns '1' = docked, '0' = undocked, '-1' = unknown.
+        Gets whether a chip is docked. The meaning of the return value can be found in the section DockState.
 
-        :return: 1 = docked, 0 = undocked, -1 = unknown.
+        :return: Integer value representing the dock state. See DockState for further details.
         """
         return self.CallApi("IsChipDocked")
 
