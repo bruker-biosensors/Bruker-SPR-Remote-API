@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);SA1124</NoWarn>
     <UseWindowsForms>false</UseWindowsForms>
     <UserWPF>false</UserWPF>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
