@@ -44,9 +44,11 @@ To restore the local tool and generate the documentation along with `API_Doku.pd
 dotnet tool restore
 python -m pip install -r .github/scripts/requirements-docfx.txt
 node .github/scripts/generate-docfx-regions.js
+dotnet docfx metadata
 dotnet docfx build
 python .github/scripts/build_docfx_pdf.py
 ```
+`dotnet docfx build` uses the generated API metadata; rerun `dotnet docfx metadata` after changing the API or when starting from a clean checkout.
 To regenerate the PDF after the HTML documentation has already been built:
 ```bash
 python .github/scripts/build_docfx_pdf.py
@@ -62,6 +64,7 @@ DocFX is configured as a local .NET tool via `.config/dotnet-tools.json` and bui
 1. `dotnet tool restore`
 2. `python -m pip install -r .github/scripts/requirements-docfx.txt`
 3. `node .github/scripts/generate-docfx-regions.js`
-4. `dotnet docfx build`
-5. `python .github/scripts/build_docfx_pdf.py`
+4. `dotnet docfx metadata`
+5. `dotnet docfx build`
+6. `python .github/scripts/build_docfx_pdf.py`
 An automated GitHub Actions workflow is provided at `.github/workflows/docs.yml` which produces and archives the web documentation and `API_Doku.pdf`.

@@ -45,6 +45,9 @@ jobs:
       - name: Generate API region metadata
         run: node .github/scripts/generate-docfx-regions.js
 
+      - name: Generate API metadata
+        run: dotnet docfx metadata
+
       - name: Build Documentation with DocFX
         run: dotnet docfx build
 
